@@ -17,6 +17,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.random.Random
+
 
 enum class Tela {
     MENU, CONTADOR, CONVERSOR, DADO
@@ -111,6 +113,7 @@ fun TelaContador(onVoltar: () -> Unit) {
 fun TelaConversor(onVoltar: () -> Unit){
     var celsius by remember { mutableStateOf(0)}
     var tituloApp by remember { mutableStateOf("Valor em celsius") }
+    val context = LocalContext.current
     Column(
         modifier = Modifier
             .fillMaxSize() // Ocupa a tela inteira
@@ -145,13 +148,43 @@ fun TelaConversor(onVoltar: () -> Unit){
                     tituloApp = "Valor em Fahrenheit: $fah!"
                     Toast.makeText(context, "$celsius em Fahrenheit $fah",
                         Toast.LENGTH_LONG).show()
-                    celsius = 0 // Limpa o campo
+                    celsius = 0
                 }
-            },
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF166534)
-
+            }, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF166534)
             )
-        )
+        ){
+            Text("Calcular valor", color = Color.White)
+        }
+        OutlinedButton(onClick = onVoltar) {
+            Text("Voltar ao Menu")
+        }
+    }
+}
 
+@Composable
+fun TelaDado(onVoltar: () -> Unit) {
+    var valor by remember { mutableStateOf(0) }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(text = "Rolador de dados", fontSize = 20.sp, fontWeight =
+            FontWeight.Bold)
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(text = "Resultado: $valor", fontSize = 36.sp, color = Color(0xFF3B82F6))
+        Spacer(modifier = Modifier.height(24.dp))
+        Button(onClick = {
+            valor = Random.nextInt(1, 6)
+        }
+        ) {
+            Text("Rolar")
+        }
+        Spacer(modifier = Modifier.height(48.dp))
+        OutlinedButton(onClick = onVoltar) {
+            Text("Voltar ao Menu")
+        }
     }
 }
